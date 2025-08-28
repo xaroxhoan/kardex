@@ -1,0 +1,78 @@
+@import './fontiran.css';
+@import './yekan.css';
+@import './vendor.css';
+
+* {
+  padding: 0;
+  margin: 0;
+  user-select: none;
+  font-family: yekan;
+  direction: rtl;
+  box-sizing: border-box;
+}
+
+body {
+  --text-color: #424242;
+  --text-color-tint: #616161;
+  --text-color-very-tint: #bdbdbd;
+
+  --bkg-color: #ffffff;
+  --bkg-color-tint: #e0e0e0;
+  --btn-txt-color: white;
+
+  --primary-50: #ede7f6;
+  --primary-hover-color: #ba68c8;
+  --icon-color: #424242;
+  /* --border-tint-color: #ccc;
+  --cart-border-color: #eee; */
+  --full-color: #fff;
+
+  --border-tint-color: whitesmoke;
+  --cart-border-color: whitesmoke;
+
+  --danger-color: #f44336;
+  --danger-color-tint: #ffcdd2;
+
+  --success-color: #4caf50;
+  --success-color-tint: #c8e6c9;
+
+  --primary-color: #03a9f4;
+  --primary-color-tint: #b3e5fc;
+
+  --accent-color: #9c27b0;
+  --accent-color-tint: #9c27b03f;
+
+  --input-bg-color: #eee;
+  --input-border-color: #b0b0b0;
+}
+
+body.dark-theme {
+  --text-color: #f8f8f2;
+  --text-color-tint: #f2f2f2;
+  --text-color-very-tint: #757575;
+
+  --bkg-color: #2b2b2b;
+  --bkg-color-tint: #424242;
+  --btn-txt-color: rgb(46, 43, 43);
+  --primary-50: #fffde7;
+  --primary-hover-color: #fff59d;
+  --icon-color: #f5f5f5;
+  --border-tint-color: #424242;
+  --cart-border-color: #303030;
+  --full-color: #000;
+
+  --primary-color: #ffeb3b;
+  --primary-color-tint: #ffeb3b3f;
+
+  --danger-color: #f44336;
+  --danger-color-tint: #f443363f;
+
+  --success-color: #4caf50;
+  --success-color-tint: #4caf503f;
+
+  --accent-color: #03a9f4;
+  --accent-color-tint: #03a9f43f;
+
+  --input-bg-color: transparent;
+  --input-border-color: #b0b0b0;
+}

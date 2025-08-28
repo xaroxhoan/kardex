@@ -1,0 +1,26 @@
+[
+  {
+    "NO": 1,
+    "Type_Estekdam": "رسمی"
+  },
+  {
+    "NO": 2,
+    "Type_Estekdam": "رسمی آزمایشی"
+  },
+  {
+    "NO": 3,
+    "Type_Estekdam": "حق الزحمه ای"
+  },
+  {
+    "NO": 4,
+    "Type_Estekdam": "قراردادی"
+  },
+  {
+    "NO": 5,
+    "Type_Estekdam": "پیمانی"
+  },
+  {
+    "NO": 6,
+    "Type_Estekdam": "سایر"
+  }
+]

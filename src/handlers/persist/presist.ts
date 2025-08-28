@@ -1,0 +1,1 @@
+export const getPersisted = (data: any) => {}
