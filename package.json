@@ -1,6 +1,6 @@
 {
-  "name": "techeq",
-  "productName": "techeq",
+  "name": "kardex",
+  "productName": "kardex",
   "version": "0.0.2",
   "description": "This applictaion is all about managing equipment to users nothing more",
   "main": ".webpack/main",

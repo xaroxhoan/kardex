@@ -1,28 +1,29 @@
-import 'reflect-metadata';
-import { app, BrowserWindow, dialog, ipcMain, screen } from 'electron';
-import { AppDataSource } from './db/datasource';
-import handlers from './handlers';
-import './query';
-import { runAllSeeders } from './db/runSeeders';
-import { join } from 'path';
-import { ImportOldDatabase } from './handlers/access/ImportOldData';
-import fs from 'fs';
+import "reflect-metadata";
+import { app, BrowserWindow, dialog, ipcMain, screen } from "electron";
+import { AppDataSource } from "./db/datasource";
+import handlers from "./handlers";
+import "./query";
+import { runAllSeeders } from "./db/runSeeders";
+import { join } from "path";
+import { ImportOldDatabase } from "./handlers/access/ImportOldData";
+import fs from "fs";
 
-const PDFWindow = require('electron-pdf-window');
+const PDFWindow = require("electron-pdf-window");
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
-if (require('electron-squirrel-startup')) {
+if (require("electron-squirrel-startup")) {
   app.quit();
 }
 
 const createWindow = (): void => {
-  let config = { theme: 'light', manager: '', width: 1024, height: 650 };
-  if (fs.existsSync('config.json')) {
-    const _config = fs.readFileSync('config.json', {
-      encoding: 'utf-8',
-      flag: 'r',
+  let config = { theme: "light", manager: "", width: 1024, height: 650 };
+
+  if (fs.existsSync("config.json")) {
+    const _config = fs.readFileSync("config.json", {
+      encoding: "utf-8",
+      flag: "r",
     });
 
     config = JSON.parse(_config);
@@ -34,7 +35,7 @@ const createWindow = (): void => {
     width: 1024,
     minWidth: config?.width || 1024,
     minHeight: config?.height || 650,
-    icon: join(__dirname, './assets/favicon.ico'),
+    icon: join(__dirname, "./assets/favicon.ico"),
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
     },
@@ -46,30 +47,30 @@ const createWindow = (): void => {
 
   // mainWindow.webContents.openDevTools();
 
-  ipcMain.on('close', async (event, arg) => {
+  ipcMain.on("close", async (event, arg) => {
     mainWindow?.close();
   });
 
-  ipcMain.on('min', async (event, arg) => {
+  ipcMain.on("min", async (event, arg) => {
     mainWindow?.minimize();
   });
 
-  ipcMain.on('max', async (event, arg) => {
+  ipcMain.on("max", async (event, arg) => {
     if (mainWindow?.isMaximized()) {
       mainWindow.restore();
-      mainWindow.webContents.send('maxState', false);
+      mainWindow.webContents.send("maxState", false);
     } else {
       mainWindow?.maximize();
-      mainWindow?.webContents.send('maxState', true);
+      mainWindow?.webContents.send("maxState", true);
     }
   });
 
-  ipcMain.handle('open-dialog', async (event, props) => {
+  ipcMain.handle("open-dialog", async (event, props) => {
     const file = await dialog.showOpenDialog(mainWindow, {
-      properties: ['openFile'],
+      properties: ["openFile"],
       filters: [
-        { name: 'All Files', extensions: ['*'] },
-        { name: 'Access Database', extensions: ['mdb'] },
+        { name: "All Files", extensions: ["*"] },
+        { name: "Access Database", extensions: ["mdb"] },
       ],
     });
     if (file.canceled) return { status: true, payload: null };
@@ -77,14 +78,14 @@ const createWindow = (): void => {
     if (file?.filePaths?.length !== 0) {
       const path = file?.filePaths[0];
 
-      if (!path.includes('mdb'))
-        return { status: false, message: 'فایل نامعتبر است' };
+      if (!path.includes("mdb"))
+        return { status: false, message: "فایل نامعتبر است" };
 
       return { status: true, payload: { path } };
     }
   });
 
-  ipcMain.handle('run-access', async (event, props) => {
+  ipcMain.handle("run-access", async (event, props) => {
     try {
       const res = await ImportOldDatabase(props, mainWindow);
 
@@ -92,30 +93,30 @@ const createWindow = (): void => {
     } catch (err) {}
   });
 
-  ipcMain.on('print-offish', async (_, url: string) => {
+  ipcMain.on("print-offish", async (_, url: string) => {
     try {
       const pdfWindow = new PDFWindow({
         with: 800,
         height: 650,
-        title: 'Print Preview',
+        title: "Print Preview",
       });
 
       pdfWindow.removeMenu();
       pdfWindow.loadURL(url);
     } catch (err) {
-      console.log('error happned while loading pdf page', { err });
+      console.log("error happned while loading pdf page", { err });
     }
   });
 
-  mainWindow.once('ready-to-show', () => {
-    mainWindow.webContents.send('maxState', mainWindow.isMaximized());
-    mainWindow.webContents.send('init-app-state', config);
+  mainWindow.once("ready-to-show", () => {
+    mainWindow.webContents.send("maxState", mainWindow.isMaximized());
+    mainWindow.webContents.send("init-app-state", config);
 
-    mainWindow.webContents.send('current-display', screen.getAllDisplays());
+    mainWindow.webContents.send("current-display", screen.getAllDisplays());
   });
 };
 
-app.on('ready', () => {
+app.on("ready", () => {
   AppDataSource.initialize()
     .then((x) => {
       handlers.forEach((callback, key) => {
@@ -131,19 +132,19 @@ app.on('ready', () => {
             console.log({ err });
             return {
               status: false,
-              message: err?.message || 'unknow error happend',
+              message: err?.message || "unknow error happend",
             };
           }
         });
       });
 
-      ipcMain.handle('save-app-state', async (_, payload: any) => {
+      ipcMain.handle("save-app-state", async (_, payload: any) => {
         try {
           const text = JSON.stringify(payload);
-          fs.writeFileSync('config.json', text, {
-            encoding: 'utf-8',
+          fs.writeFileSync("config.json", text, {
+            encoding: "utf-8",
           });
-          return 'succeed';
+          return "succeed";
         } catch (err) {
           return err;
         }
@@ -156,13 +157,13 @@ app.on('ready', () => {
   return createWindow();
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
     app.quit();
   }
 });
 
-app.on('activate', () => {
+app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) {
     createWindow();
   }
